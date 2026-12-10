@@ -1,0 +1,101 @@
+{
+  "entity": {
+    "sensor": {
+      "production_power": { "default": "mdi:solar-power" },
+      "consumption_power": { "default": "mdi:home-lightning-bolt" },
+      "consumption_power_avg": { "default": "mdi:home-lightning-bolt-outline" },
+      "grid_power": { "default": "mdi:transmission-tower" },
+      "grid_import_power": { "default": "mdi:transmission-tower-export" },
+      "grid_export_power": { "default": "mdi:transmission-tower-import" },
+      "battery_power": { "default": "mdi:battery-charging" },
+      "battery_charge_power": { "default": "mdi:battery-arrow-up" },
+      "battery_discharge_power": { "default": "mdi:battery-arrow-down" },
+      "self_sufficiency": { "default": "mdi:home-percent" },
+      "setpoint": { "default": "mdi:target" },
+      "usable_remaining_energy": { "default": "mdi:battery-high" },
+      "remaining_energy": { "default": "mdi:battery-high" },
+      "full_charge_capacity": { "default": "mdi:battery" },
+      "backup_buffer": { "default": "mdi:battery-lock" },
+      "time_to_empty": { "default": "mdi:battery-clock-outline" },
+      "time_to_full": { "default": "mdi:battery-clock" },
+      "system_status": { "default": "mdi:information-outline" },
+      "battery_state": {
+        "default": "mdi:battery",
+        "state": {
+          "charging": "mdi:battery-arrow-up",
+          "discharging": "mdi:battery-arrow-down",
+          "idle": "mdi:battery-outline"
+        }
+      },
+      "last_full_charge": { "default": "mdi:battery-check" },
+      "system_time": { "default": "mdi:clock-outline" },
+      "bms_state": { "default": "mdi:battery-heart-variant" },
+      "inverter_state": { "default": "mdi:sine-wave" },
+      "core_control_state": { "default": "mdi:chip" },
+      "battery_modules": { "default": "mdi:view-module" },
+      "eclipse_led": { "default": "mdi:led-on", "state": { "off": "mdi:led-off" } },
+      "operating_mode_raw": { "default": "mdi:cog" },
+      "tou_schedule": { "default": "mdi:calendar-clock" },
+      "grid_import_energy": { "default": "mdi:transmission-tower-export" },
+      "grid_export_energy": { "default": "mdi:transmission-tower-import" },
+      "battery_charge_energy": { "default": "mdi:battery-arrow-up-outline" },
+      "battery_discharge_energy": { "default": "mdi:battery-arrow-down-outline" },
+      "production_energy": { "default": "mdi:solar-power-variant" },
+      "consumption_energy": { "default": "mdi:home-lightning-bolt-outline" },
+      "software_version": { "default": "mdi:package-variant" },
+      "inverter_max_power": { "default": "mdi:flash" },
+      "configured_battery_modules": { "default": "mdi:view-module" },
+      "module_capacity": { "default": "mdi:battery" },
+      "cycle_count": { "default": "mdi:battery-sync" },
+      "state_of_health": { "default": "mdi:battery-heart" },
+      "pv_power": { "default": "mdi:solar-panel" },
+      "pv_current": { "default": "mdi:current-dc" },
+      "pv_voltage": { "default": "mdi:flash-triangle-outline" }
+    },
+    "binary_sensor": {
+      "grid_connected": { "default": "mdi:transmission-tower", "state": { "off": "mdi:transmission-tower-off" } },
+      "discharging": { "default": "mdi:battery-arrow-down" },
+      "flowconsumptionbattery": { "default": "mdi:home-battery" },
+      "flowconsumptiongrid": { "default": "mdi:home-import-outline" },
+      "flowconsumptionproduction": { "default": "mdi:home-lightning-bolt" },
+      "flowgridbattery": { "default": "mdi:battery-charging-outline" },
+      "flowproductionbattery": { "default": "mdi:solar-power" },
+      "flowproductiongrid": { "default": "mdi:home-export-outline" },
+      "discharge_not_allowed": { "default": "mdi:battery-alert" },
+      "microgrid_enabled": { "default": "mdi:power-plug-battery" },
+      "balance_charge_request": { "default": "mdi:scale-balance" },
+      "io": { "default": "mdi:electric-switch" }
+    },
+    "select": {
+      "operating_mode": {
+        "default": "mdi:cog",
+        "state": {
+          "manual": "mdi:hand-back-right",
+          "automatic": "mdi:auto-mode",
+          "time_of_use": "mdi:clock-time-four-outline"
+        }
+      }
+    },
+    "number": {
+      "backup_reserve": { "default": "mdi:battery-lock" },
+      "charge_power": { "default": "mdi:battery-arrow-up" },
+      "discharge_power": { "default": "mdi:battery-arrow-down" }
+    },
+    "button": {
+      "stop_manual": { "default": "mdi:stop-circle-outline" },
+      "resume_automatic": { "default": "mdi:auto-mode" }
+    }
+  },
+  "services": {
+    "set_operating_mode": { "service": "mdi:cog" },
+    "charge": { "service": "mdi:battery-arrow-up" },
+    "discharge": { "service": "mdi:battery-arrow-down" },
+    "stop": { "service": "mdi:stop-circle-outline" },
+    "set_backup_reserve": { "service": "mdi:battery-lock" },
+    "set_tou_schedule": { "service": "mdi:calendar-clock" },
+    "clear_tou_schedule": { "service": "mdi:calendar-remove" },
+    "get_tou_schedule": { "service": "mdi:calendar-search" },
+    "get_configurations": { "service": "mdi:cog-outline" },
+    "set_configuration": { "service": "mdi:cog-transfer" }
+  }
+}

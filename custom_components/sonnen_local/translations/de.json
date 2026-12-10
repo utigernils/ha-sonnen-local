@@ -1,0 +1,883 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "sonnenBatterie verbinden",
+        "description": "Das API-Token wird im lokalen Dashboard der Batterie unter **Software-Integration** erstellt (*Read API* aktivieren, *Write API* wenn die Batterie gesteuert werden soll).",
+        "data": {
+          "host": "Host",
+          "token": "API-Token",
+          "port": "Port",
+          "name": "Name"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname der Batterie, z. B. 192.168.1.35",
+          "token": "Auth-Token aus Software-Integration",
+          "port": "Normalerweise 80",
+          "name": "Name des Geräts in Home Assistant"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neues API-Token",
+        "description": "Die Batterie unter {host} hat das Token abgelehnt. Gib ein neues aus Software-Integration ein.",
+        "data": {
+          "token": "API-Token"
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "host": "Host",
+          "token": "API-Token",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Verbindung zur Batterie. Host und Port prüfen.",
+      "invalid_auth": "Token abgelehnt. Token prüfen und ob die Read API aktiviert ist.",
+      "invalid_response": "Unerwartete Antwort. Ist das eine sonnenBatterie mit API v2?",
+      "unknown": "Unerwarteter Fehler, siehe Log."
+    },
+    "abort": {
+      "already_configured": "Diese Batterie ist bereits eingerichtet.",
+      "reauth_successful": "Token aktualisiert.",
+      "reconfigure_successful": "Verbindung aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval": "Aktualisierungsintervall",
+          "slow_scan_interval": "Aktualisierungsintervall für Konfiguration/Batteriedetails",
+          "auto_manual_mode": "Automatisch in den manuellen Modus wechseln, wenn ein Lade-/Entladesollwert gesendet wird"
+        },
+        "data_description": {
+          "scan_interval": "Leistungswerte, Ladezustand, Zähler. Zu kurze Intervalle können den Webserver der Batterie überlasten.",
+          "slow_scan_interval": "Betriebsmodus, Reserve, ToU-Zeitplan, Zelldaten, IOs."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "production_power": {
+        "name": "PV-Produktion"
+      },
+      "consumption_power": {
+        "name": "Hausverbrauch"
+      },
+      "consumption_power_avg": {
+        "name": "Hausverbrauch (1-Min-Mittel)"
+      },
+      "grid_power": {
+        "name": "Netzleistung"
+      },
+      "grid_import_power": {
+        "name": "Netzbezug"
+      },
+      "grid_export_power": {
+        "name": "Netzeinspeisung"
+      },
+      "battery_power": {
+        "name": "Batterieleistung"
+      },
+      "battery_charge_power": {
+        "name": "Batterie-Ladeleistung"
+      },
+      "battery_discharge_power": {
+        "name": "Batterie-Entladeleistung"
+      },
+      "self_sufficiency": {
+        "name": "Autarkiegrad"
+      },
+      "apparent_power": {
+        "name": "Scheinleistung"
+      },
+      "apparent_power_phase": {
+        "name": "Scheinleistung {phase}"
+      },
+      "setpoint": {
+        "name": "Aktiver Sollwert"
+      },
+      "state_of_charge": {
+        "name": "Ladezustand"
+      },
+      "state_of_charge_real": {
+        "name": "Ladezustand (real)"
+      },
+      "usable_remaining_energy": {
+        "name": "Nutzbare Restenergie"
+      },
+      "remaining_energy": {
+        "name": "Restenergie (real)"
+      },
+      "full_charge_capacity": {
+        "name": "Kapazität bei Vollladung"
+      },
+      "backup_buffer": {
+        "name": "Notstrompuffer"
+      },
+      "time_to_empty": {
+        "name": "Zeit bis leer"
+      },
+      "time_to_full": {
+        "name": "Zeit bis voll"
+      },
+      "ac_voltage": {
+        "name": "AC-Spannung"
+      },
+      "battery_voltage": {
+        "name": "Batteriespannung"
+      },
+      "grid_frequency": {
+        "name": "Netzfrequenz"
+      },
+      "system_status": {
+        "name": "Systemstatus"
+      },
+      "battery_state": {
+        "name": "Batteriezustand",
+        "state": {
+          "charging": "Lädt",
+          "discharging": "Entlädt",
+          "idle": "Ruhezustand"
+        }
+      },
+      "last_full_charge": {
+        "name": "Letzte Vollladung"
+      },
+      "system_time": {
+        "name": "Systemzeit"
+      },
+      "bms_state": {
+        "name": "BMS-Zustand"
+      },
+      "inverter_state": {
+        "name": "Wechselrichter-Zustand"
+      },
+      "core_control_state": {
+        "name": "Zustand Core-Control-Modul"
+      },
+      "battery_modules": {
+        "name": "Batteriemodule"
+      },
+      "eclipse_led": {
+        "name": "Eclipse-LED",
+        "state": {
+          "off": "Aus",
+          "pulsing_white": "Weiss pulsierend",
+          "pulsing_green": "Grün pulsierend",
+          "pulsing_orange": "Orange pulsierend",
+          "solid_red": "Rot dauerhaft",
+          "blinking_red": "Rot blinkend"
+        }
+      },
+      "operating_mode_raw": {
+        "name": "Betriebsmodus (Rohwert)"
+      },
+      "tou_schedule": {
+        "name": "Time-of-Use-Zeitfenster"
+      },
+      "grid_import_energy": {
+        "name": "Netzbezug Energie"
+      },
+      "grid_export_energy": {
+        "name": "Netzeinspeisung Energie"
+      },
+      "battery_charge_energy": {
+        "name": "Batterie geladen Energie"
+      },
+      "battery_discharge_energy": {
+        "name": "Batterie entladen Energie"
+      },
+      "production_energy": {
+        "name": "PV-Produktion Energie"
+      },
+      "consumption_energy": {
+        "name": "Hausverbrauch Energie"
+      },
+      "software_version": {
+        "name": "Softwareversion"
+      },
+      "inverter_max_power": {
+        "name": "Max. Wechselrichterleistung"
+      },
+      "configured_battery_modules": {
+        "name": "Konfigurierte Batteriemodule"
+      },
+      "module_capacity": {
+        "name": "Modulkapazität"
+      },
+      "cascading_role": {
+        "name": "Kaskadenrolle"
+      },
+      "prognosis_charging": {
+        "name": "Prognosebasiertes Laden"
+      },
+      "microgrid_reenable": {
+        "name": "Microgrid wieder aktivieren"
+      },
+      "generator_power_setpoint": {
+        "name": "Generator-Leistungssollwert"
+      },
+      "user_input_time_one": {
+        "name": "Benutzerzeit 1"
+      },
+      "user_input_time_two": {
+        "name": "Benutzerzeit 2"
+      },
+      "user_input_time_three": {
+        "name": "Benutzerzeit 3"
+      },
+      "pfc_fixed_cos_phi": {
+        "name": "Fester cos phi"
+      },
+      "pfc_fixed_cos_phi_active": {
+        "name": "Fester cos phi aktiv"
+      },
+      "pfc_fixed_cos_phi_lagging": {
+        "name": "Fester cos phi untererregt"
+      },
+      "heater_operating_mode": {
+        "name": "Heizstab-Betriebsmodus"
+      },
+      "heater_temperature_min": {
+        "name": "Heizstab Min.-Temperatur"
+      },
+      "heater_temperature_max": {
+        "name": "Heizstab Max.-Temperatur"
+      },
+      "cycle_count": {
+        "name": "Ladezyklen"
+      },
+      "full_charge_capacity_ah": {
+        "name": "Kapazität bei Vollladung (Ah)"
+      },
+      "remaining_capacity_ah": {
+        "name": "Restkapazität (Ah)"
+      },
+      "usable_remaining_capacity_ah": {
+        "name": "Nutzbare Restkapazität (Ah)"
+      },
+      "system_dc_voltage": {
+        "name": "Batterie-DC-Spannung"
+      },
+      "system_current": {
+        "name": "Batteriestrom"
+      },
+      "charge_current_limit": {
+        "name": "Ladestromgrenze"
+      },
+      "discharge_current_limit": {
+        "name": "Entladestromgrenze"
+      },
+      "max_cell_temperature": {
+        "name": "Max. Zelltemperatur"
+      },
+      "min_cell_temperature": {
+        "name": "Min. Zelltemperatur"
+      },
+      "max_cell_voltage": {
+        "name": "Max. Zellspannung"
+      },
+      "min_cell_voltage": {
+        "name": "Min. Zellspannung"
+      },
+      "max_module_temperature": {
+        "name": "Max. Modultemperatur"
+      },
+      "min_module_temperature": {
+        "name": "Min. Modultemperatur"
+      },
+      "max_module_current": {
+        "name": "Max. Modulstrom"
+      },
+      "min_module_current": {
+        "name": "Min. Modulstrom"
+      },
+      "max_module_dc_voltage": {
+        "name": "Max. Modul-DC-Spannung"
+      },
+      "min_module_dc_voltage": {
+        "name": "Min. Modul-DC-Spannung"
+      },
+      "bms_state_of_charge": {
+        "name": "BMS-Ladezustand"
+      },
+      "state_of_health": {
+        "name": "Gesundheitszustand"
+      },
+      "bms_system_status": {
+        "name": "BMS-Systemstatus"
+      },
+      "inverter_ac_power": {
+        "name": "Wechselrichter AC-Leistung"
+      },
+      "inverter_microgrid_power": {
+        "name": "Wechselrichter Microgrid-Leistung"
+      },
+      "inverter_battery_power": {
+        "name": "Wechselrichter Batterieleistung"
+      },
+      "inverter_apparent_power": {
+        "name": "Wechselrichter Scheinleistung"
+      },
+      "inverter_ac_current": {
+        "name": "Wechselrichter AC-Strom"
+      },
+      "inverter_ac_voltage": {
+        "name": "Wechselrichter AC-Spannung"
+      },
+      "inverter_frequency": {
+        "name": "Wechselrichter Frequenz"
+      },
+      "inverter_battery_current": {
+        "name": "Wechselrichter Batteriestrom"
+      },
+      "inverter_battery_voltage": {
+        "name": "Wechselrichter Batteriespannung"
+      },
+      "inverter_max_temperature": {
+        "name": "Wechselrichter Max.-Temperatur"
+      },
+      "inverter_phi": {
+        "name": "Wechselrichter Phi"
+      },
+      "pv_current": {
+        "name": "PV-String {string} Strom"
+      },
+      "pv_voltage": {
+        "name": "PV-String {string} Spannung"
+      },
+      "pv_power": {
+        "name": "PV-String {string} Leistung"
+      },
+      "meter_production_power": {
+        "name": "Produktionszähler Leistung"
+      },
+      "meter_production_power_channel": {
+        "name": "Produktionszähler {channel} Leistung"
+      },
+      "meter_production_energy_imported": {
+        "name": "Produktionszähler Energie bezogen"
+      },
+      "meter_production_energy_imported_channel": {
+        "name": "Produktionszähler {channel} Energie bezogen"
+      },
+      "meter_production_energy_exported": {
+        "name": "Produktionszähler Energie abgegeben"
+      },
+      "meter_production_energy_exported_channel": {
+        "name": "Produktionszähler {channel} Energie abgegeben"
+      },
+      "meter_production_power_l1": {
+        "name": "Produktionszähler Leistung L1"
+      },
+      "meter_production_power_l1_channel": {
+        "name": "Produktionszähler {channel} Leistung L1"
+      },
+      "meter_production_power_l2": {
+        "name": "Produktionszähler Leistung L2"
+      },
+      "meter_production_power_l2_channel": {
+        "name": "Produktionszähler {channel} Leistung L2"
+      },
+      "meter_production_power_l3": {
+        "name": "Produktionszähler Leistung L3"
+      },
+      "meter_production_power_l3_channel": {
+        "name": "Produktionszähler {channel} Leistung L3"
+      },
+      "meter_production_current_l1": {
+        "name": "Produktionszähler Strom L1"
+      },
+      "meter_production_current_l1_channel": {
+        "name": "Produktionszähler {channel} Strom L1"
+      },
+      "meter_production_current_l2": {
+        "name": "Produktionszähler Strom L2"
+      },
+      "meter_production_current_l2_channel": {
+        "name": "Produktionszähler {channel} Strom L2"
+      },
+      "meter_production_current_l3": {
+        "name": "Produktionszähler Strom L3"
+      },
+      "meter_production_current_l3_channel": {
+        "name": "Produktionszähler {channel} Strom L3"
+      },
+      "meter_production_voltage_l1_n": {
+        "name": "Produktionszähler Spannung L1-N"
+      },
+      "meter_production_voltage_l1_n_channel": {
+        "name": "Produktionszähler {channel} Spannung L1-N"
+      },
+      "meter_production_voltage_l2_n": {
+        "name": "Produktionszähler Spannung L2-N"
+      },
+      "meter_production_voltage_l2_n_channel": {
+        "name": "Produktionszähler {channel} Spannung L2-N"
+      },
+      "meter_production_voltage_l3_n": {
+        "name": "Produktionszähler Spannung L3-N"
+      },
+      "meter_production_voltage_l3_n_channel": {
+        "name": "Produktionszähler {channel} Spannung L3-N"
+      },
+      "meter_production_voltage_l1_l2": {
+        "name": "Produktionszähler Spannung L1-L2"
+      },
+      "meter_production_voltage_l1_l2_channel": {
+        "name": "Produktionszähler {channel} Spannung L1-L2"
+      },
+      "meter_production_voltage_l2_l3": {
+        "name": "Produktionszähler Spannung L2-L3"
+      },
+      "meter_production_voltage_l2_l3_channel": {
+        "name": "Produktionszähler {channel} Spannung L2-L3"
+      },
+      "meter_production_voltage_l3_l1": {
+        "name": "Produktionszähler Spannung L3-L1"
+      },
+      "meter_production_voltage_l3_l1_channel": {
+        "name": "Produktionszähler {channel} Spannung L3-L1"
+      },
+      "meter_production_apparent_power": {
+        "name": "Produktionszähler Scheinleistung"
+      },
+      "meter_production_apparent_power_channel": {
+        "name": "Produktionszähler {channel} Scheinleistung"
+      },
+      "meter_production_reactive_power": {
+        "name": "Produktionszähler Blindleistung"
+      },
+      "meter_production_reactive_power_channel": {
+        "name": "Produktionszähler {channel} Blindleistung"
+      },
+      "meter_consumption_power": {
+        "name": "Verbrauchszähler Leistung"
+      },
+      "meter_consumption_power_channel": {
+        "name": "Verbrauchszähler {channel} Leistung"
+      },
+      "meter_consumption_energy_imported": {
+        "name": "Verbrauchszähler Energie bezogen"
+      },
+      "meter_consumption_energy_imported_channel": {
+        "name": "Verbrauchszähler {channel} Energie bezogen"
+      },
+      "meter_consumption_energy_exported": {
+        "name": "Verbrauchszähler Energie abgegeben"
+      },
+      "meter_consumption_energy_exported_channel": {
+        "name": "Verbrauchszähler {channel} Energie abgegeben"
+      },
+      "meter_consumption_power_l1": {
+        "name": "Verbrauchszähler Leistung L1"
+      },
+      "meter_consumption_power_l1_channel": {
+        "name": "Verbrauchszähler {channel} Leistung L1"
+      },
+      "meter_consumption_power_l2": {
+        "name": "Verbrauchszähler Leistung L2"
+      },
+      "meter_consumption_power_l2_channel": {
+        "name": "Verbrauchszähler {channel} Leistung L2"
+      },
+      "meter_consumption_power_l3": {
+        "name": "Verbrauchszähler Leistung L3"
+      },
+      "meter_consumption_power_l3_channel": {
+        "name": "Verbrauchszähler {channel} Leistung L3"
+      },
+      "meter_consumption_current_l1": {
+        "name": "Verbrauchszähler Strom L1"
+      },
+      "meter_consumption_current_l1_channel": {
+        "name": "Verbrauchszähler {channel} Strom L1"
+      },
+      "meter_consumption_current_l2": {
+        "name": "Verbrauchszähler Strom L2"
+      },
+      "meter_consumption_current_l2_channel": {
+        "name": "Verbrauchszähler {channel} Strom L2"
+      },
+      "meter_consumption_current_l3": {
+        "name": "Verbrauchszähler Strom L3"
+      },
+      "meter_consumption_current_l3_channel": {
+        "name": "Verbrauchszähler {channel} Strom L3"
+      },
+      "meter_consumption_voltage_l1_n": {
+        "name": "Verbrauchszähler Spannung L1-N"
+      },
+      "meter_consumption_voltage_l1_n_channel": {
+        "name": "Verbrauchszähler {channel} Spannung L1-N"
+      },
+      "meter_consumption_voltage_l2_n": {
+        "name": "Verbrauchszähler Spannung L2-N"
+      },
+      "meter_consumption_voltage_l2_n_channel": {
+        "name": "Verbrauchszähler {channel} Spannung L2-N"
+      },
+      "meter_consumption_voltage_l3_n": {
+        "name": "Verbrauchszähler Spannung L3-N"
+      },
+      "meter_consumption_voltage_l3_n_channel": {
+        "name": "Verbrauchszähler {channel} Spannung L3-N"
+      },
+      "meter_consumption_voltage_l1_l2": {
+        "name": "Verbrauchszähler Spannung L1-L2"
+      },
+      "meter_consumption_voltage_l1_l2_channel": {
+        "name": "Verbrauchszähler {channel} Spannung L1-L2"
+      },
+      "meter_consumption_voltage_l2_l3": {
+        "name": "Verbrauchszähler Spannung L2-L3"
+      },
+      "meter_consumption_voltage_l2_l3_channel": {
+        "name": "Verbrauchszähler {channel} Spannung L2-L3"
+      },
+      "meter_consumption_voltage_l3_l1": {
+        "name": "Verbrauchszähler Spannung L3-L1"
+      },
+      "meter_consumption_voltage_l3_l1_channel": {
+        "name": "Verbrauchszähler {channel} Spannung L3-L1"
+      },
+      "meter_consumption_apparent_power": {
+        "name": "Verbrauchszähler Scheinleistung"
+      },
+      "meter_consumption_apparent_power_channel": {
+        "name": "Verbrauchszähler {channel} Scheinleistung"
+      },
+      "meter_consumption_reactive_power": {
+        "name": "Verbrauchszähler Blindleistung"
+      },
+      "meter_consumption_reactive_power_channel": {
+        "name": "Verbrauchszähler {channel} Blindleistung"
+      },
+      "meter_other_power_channel": {
+        "name": "Zähler {direction} {channel} Leistung"
+      },
+      "meter_other_energy_imported_channel": {
+        "name": "Zähler {direction} {channel} Energie bezogen"
+      },
+      "meter_other_energy_exported_channel": {
+        "name": "Zähler {direction} {channel} Energie abgegeben"
+      },
+      "meter_other_power_l1_channel": {
+        "name": "Zähler {direction} {channel} Leistung L1"
+      },
+      "meter_other_power_l2_channel": {
+        "name": "Zähler {direction} {channel} Leistung L2"
+      },
+      "meter_other_power_l3_channel": {
+        "name": "Zähler {direction} {channel} Leistung L3"
+      },
+      "meter_other_current_l1_channel": {
+        "name": "Zähler {direction} {channel} Strom L1"
+      },
+      "meter_other_current_l2_channel": {
+        "name": "Zähler {direction} {channel} Strom L2"
+      },
+      "meter_other_current_l3_channel": {
+        "name": "Zähler {direction} {channel} Strom L3"
+      },
+      "meter_other_voltage_l1_n_channel": {
+        "name": "Zähler {direction} {channel} Spannung L1-N"
+      },
+      "meter_other_voltage_l2_n_channel": {
+        "name": "Zähler {direction} {channel} Spannung L2-N"
+      },
+      "meter_other_voltage_l3_n_channel": {
+        "name": "Zähler {direction} {channel} Spannung L3-N"
+      },
+      "meter_other_voltage_l1_l2_channel": {
+        "name": "Zähler {direction} {channel} Spannung L1-L2"
+      },
+      "meter_other_voltage_l2_l3_channel": {
+        "name": "Zähler {direction} {channel} Spannung L2-L3"
+      },
+      "meter_other_voltage_l3_l1_channel": {
+        "name": "Zähler {direction} {channel} Spannung L3-L1"
+      },
+      "meter_other_apparent_power_channel": {
+        "name": "Zähler {direction} {channel} Scheinleistung"
+      },
+      "meter_other_reactive_power_channel": {
+        "name": "Zähler {direction} {channel} Blindleistung"
+      }
+    },
+    "binary_sensor": {
+      "problem": {
+        "name": "Problem"
+      },
+      "grid_connected": {
+        "name": "Netz verbunden"
+      },
+      "charging": {
+        "name": "Lädt"
+      },
+      "discharging": {
+        "name": "Entlädt"
+      },
+      "flowconsumptionbattery": {
+        "name": "Fluss Batterie → Haus"
+      },
+      "flowconsumptiongrid": {
+        "name": "Fluss Netz → Haus"
+      },
+      "flowconsumptionproduction": {
+        "name": "Fluss PV → Haus"
+      },
+      "flowgridbattery": {
+        "name": "Fluss Netz → Batterie"
+      },
+      "flowproductionbattery": {
+        "name": "Fluss PV → Batterie"
+      },
+      "flowproductiongrid": {
+        "name": "Fluss PV → Netz"
+      },
+      "discharge_not_allowed": {
+        "name": "Entladen nicht erlaubt"
+      },
+      "generator_autostart": {
+        "name": "Generator-Autostart"
+      },
+      "system_installed": {
+        "name": "System installiert"
+      },
+      "microgrid_enabled": {
+        "name": "Microgrid (Notstrom) aktiv"
+      },
+      "battery_system_alarm": {
+        "name": "Batterie-Systemalarm"
+      },
+      "battery_system_warning": {
+        "name": "Batterie-Systemwarnung"
+      },
+      "balance_charge_request": {
+        "name": "Ausgleichsladung angefordert"
+      },
+      "io": {
+        "name": "IO {name}"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "Betriebsmodus",
+        "state": {
+          "manual": "Manuell",
+          "automatic": "Automatisch (Eigenverbrauch)",
+          "testing": "Test",
+          "battery_module_extension": "Batteriemodul-Erweiterung",
+          "time_of_use": "Time-of-Use",
+          "optimization": "Optimierung"
+        }
+      }
+    },
+    "number": {
+      "backup_reserve": {
+        "name": "Notstromreserve"
+      },
+      "charge_power": {
+        "name": "Manuelle Ladeleistung"
+      },
+      "discharge_power": {
+        "name": "Manuelle Entladeleistung"
+      }
+    },
+    "button": {
+      "stop_manual": {
+        "name": "Manuelles Laden/Entladen stoppen"
+      },
+      "resume_automatic": {
+        "name": "Zurück in Automatikmodus"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Die Batterie hat das API-Token abgelehnt."
+    },
+    "cannot_connect": {
+      "message": "sonnenBatterie nicht erreichbar: {error}"
+    },
+    "api_error": {
+      "message": "Fehler der sonnenBatterie-API: {error}"
+    },
+    "write_unauthorized": {
+      "message": "Schreiben von {what} wurde abgelehnt. Aktiviere die 'Write API' im Batterie-Dashboard (Software-Integration). Bei aktivem VPP werden Schreibzugriffe ebenfalls abgelehnt."
+    },
+    "write_failed": {
+      "message": "Schreiben von {what} fehlgeschlagen: {error}"
+    },
+    "not_manual_mode": {
+      "message": "Lade-/Entladesollwerte funktionieren nur im manuellen Modus. Stelle zuerst den Betriebsmodus auf Manuell oder aktiviere das automatische Umschalten in den Optionen der Integration."
+    },
+    "mode_not_selectable": {
+      "message": "Betriebsmodus '{mode}' kann nicht aus Home Assistant gesetzt werden."
+    },
+    "entry_not_found": {
+      "message": "Keine geladene sonnenBatterie mit Config-Entry-ID {entry_id}."
+    },
+    "entry_required": {
+      "message": "Mehrere (oder keine) sonnenBatterien eingerichtet: wähle eine über config_entry_id aus."
+    }
+  },
+  "selector": {
+    "operating_mode": {
+      "options": {
+        "manual": "Manuell",
+        "automatic": "Automatisch (Eigenverbrauch)",
+        "time_of_use": "Time-of-Use"
+      }
+    }
+  },
+  "services": {
+    "set_operating_mode": {
+      "name": "Betriebsmodus setzen",
+      "description": "Setzt EM_OperatingMode der Batterie.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        },
+        "mode": {
+          "name": "Modus",
+          "description": "Betriebsmodus."
+        }
+      }
+    },
+    "charge": {
+      "name": "Batterie laden",
+      "description": "Lädt die Batterie mit fester Leistung (aus PV und/oder Netz). Funktioniert nur im manuellen Modus; der Sollwert bleibt aktiv, bis ein neuer gesendet wird.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        },
+        "power": {
+          "name": "Leistung",
+          "description": "Ladeleistung in W."
+        },
+        "switch_to_manual": {
+          "name": "In manuellen Modus wechseln",
+          "description": "Batterie vorher bei Bedarf in den manuellen Modus schalten. Standard: Option der Integration."
+        }
+      }
+    },
+    "discharge": {
+      "name": "Batterie entladen",
+      "description": "Entlädt die Batterie mit fester Leistung. Funktioniert nur im manuellen Modus; der Sollwert bleibt aktiv, bis ein neuer gesendet wird.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        },
+        "power": {
+          "name": "Leistung",
+          "description": "Entladeleistung in W."
+        },
+        "switch_to_manual": {
+          "name": "In manuellen Modus wechseln",
+          "description": "Batterie vorher bei Bedarf in den manuellen Modus schalten. Standard: Option der Integration."
+        }
+      }
+    },
+    "stop": {
+      "name": "Laden/Entladen stoppen",
+      "description": "Sendet Sollwert 0 W (Batterie ruht im manuellen Modus).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        }
+      }
+    },
+    "set_backup_reserve": {
+      "name": "Notstromreserve setzen",
+      "description": "Setzt die Notstromreserve (EM_USOC) in %.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        },
+        "reserve": {
+          "name": "Reserve",
+          "description": "Reserve in Prozent."
+        }
+      }
+    },
+    "set_tou_schedule": {
+      "name": "Time-of-Use-Zeitplan setzen",
+      "description": "Ersetzt den Time-of-Use-Zeitplan (EM_ToU_Schedule). In den Zeitfenstern darf die Batterie bis threshold_p_max Watt aus dem Netz laden. Nur im Time-of-Use-Modus aktiv.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        },
+        "schedule": {
+          "name": "Zeitplan",
+          "description": "Liste von Zeitfenstern: start, stop (HH:MM) und threshold_p_max (W)."
+        },
+        "switch_to_time_of_use": {
+          "name": "Auf Time-of-Use umschalten",
+          "description": "Zusätzlich den Betriebsmodus auf Time-of-Use setzen."
+        }
+      }
+    },
+    "clear_tou_schedule": {
+      "name": "Time-of-Use-Zeitplan löschen",
+      "description": "Entfernt alle Time-of-Use-Zeitfenster.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        }
+      }
+    },
+    "get_tou_schedule": {
+      "name": "Time-of-Use-Zeitplan lesen",
+      "description": "Gibt den aktuellen Time-of-Use-Zeitplan zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        }
+      }
+    },
+    "get_configurations": {
+      "name": "Konfiguration lesen",
+      "description": "Gibt alle Werte von /api/v2/configurations zurück.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        }
+      }
+    },
+    "set_configuration": {
+      "name": "Konfigurationswert setzen (Experte)",
+      "description": "Schreibt einen beliebigen Wert nach /api/v2/configurations. Mit Vorsicht verwenden: falsche Werte können die Batterie stören.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Batterie",
+          "description": "Die zu verwendende sonnenBatterie. Kann leer bleiben, wenn nur eine eingerichtet ist."
+        },
+        "key": {
+          "name": "Schlüssel",
+          "description": "Konfigurationsschlüssel, z. B. EM_USOC."
+        },
+        "value": {
+          "name": "Wert",
+          "description": "Neuer Wert."
+        }
+      }
+    }
+  }
+}

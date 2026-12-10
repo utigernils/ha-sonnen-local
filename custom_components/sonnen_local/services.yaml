@@ -1,0 +1,98 @@
+set_operating_mode:
+  fields:
+    config_entry_id: &entry
+      required: false
+      selector:
+        config_entry:
+          integration: sonnen_local
+    mode:
+      required: true
+      example: automatic
+      selector:
+        select:
+          translation_key: operating_mode
+          options:
+            - manual
+            - automatic
+            - time_of_use
+
+charge:
+  fields:
+    config_entry_id: *entry
+    power: &power
+      required: true
+      example: 2000
+      selector:
+        number:
+          min: 0
+          max: 20000
+          step: 50
+          unit_of_measurement: W
+          mode: box
+    switch_to_manual: &switch_manual
+      required: false
+      selector:
+        boolean:
+
+discharge:
+  fields:
+    config_entry_id: *entry
+    power: *power
+    switch_to_manual: *switch_manual
+
+stop:
+  fields:
+    config_entry_id: *entry
+
+set_backup_reserve:
+  fields:
+    config_entry_id: *entry
+    reserve:
+      required: true
+      example: 20
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+
+set_tou_schedule:
+  fields:
+    config_entry_id: *entry
+    schedule:
+      required: true
+      example: '[{"start": "02:00", "stop": "05:00", "threshold_p_max": 4000}]'
+      selector:
+        object:
+    switch_to_time_of_use:
+      required: false
+      default: false
+      selector:
+        boolean:
+
+clear_tou_schedule:
+  fields:
+    config_entry_id: *entry
+
+get_tou_schedule:
+  fields:
+    config_entry_id: *entry
+
+get_configurations:
+  fields:
+    config_entry_id: *entry
+
+set_configuration:
+  fields:
+    config_entry_id: *entry
+    key:
+      required: true
+      example: EM_USOC
+      selector:
+        text:
+    value:
+      required: true
+      example: "20"
+      selector:
+        text:

@@ -1,0 +1,13 @@
+{
+  "domain": "sonnen_local",
+  "name": "sonnenBatterie (local API v2)",
+  "codeowners": ["@uitgernils"],
+  "config_flow": true,
+  "documentation": "https://github.com/uitgernils/ha-sonnen-local",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/uitgernils/ha-sonnen-local/issues",
+  "loggers": ["custom_components.sonnen_local"],
+  "requirements": [],
+  "version": "1.0.0"
+}
